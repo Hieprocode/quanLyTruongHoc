@@ -2,53 +2,80 @@ import 'dart:io';
 import 'Person.dart';
 
 class Teacher extends Person {
-  String? subject;
-  double? salary;
+  String subject;
+  double salary;
 
   Teacher({
-    required super.id,
-    required super.age,
-    required super.name,
-    required super.gender,
-    required String? subject,
-    required double? salary,
-  });
+    required int id,
+    required String name,
+    required int age,
+    required bool gender,
+    required this.subject,
+    required this.salary,
+  }) : super(id: id, name: name, age: age, gender: gender);
 
   static Teacher inputTeacher() {
-    print("Nhập ID: ");
-    int? id = int.parse(stdin.readLineSync()!);
-    if (id <= 0) {
-      print("ID không hợp lệ, vui lòng nhập lại.");
-    }
-    print("Nhập tên: ");
-    String? name = stdin.readLineSync()!;
-    if (name.isEmpty) {
-      print("Tên không được để trống, vui lòng nhập lại.");
-    }
-    print("Nhập tuổi: ");
-    int? age = int.parse(stdin.readLineSync()!);
-    if (age <= 0) {
-      print("Tuổi không hợp lệ, vui lòng nhập lại.");
-    }
-    print("Nhập giới tính: ");
-    bool? gender = bool.parse(stdin.readLineSync()!.trim().toLowerCase());
-    if (gender == "nam") {
-      gender = true;
-    } else if (gender == "nữ" || gender == "nu") {
-      gender = false;
-    } else {
-      print("Giới tính không hợp lệ, vui lòng nhập lại.");
+    int id;
+    while (true) {
+      stdout.write("Nhập ID: ");
+      var input = stdin.readLineSync();
+      if (input != null && int.tryParse(input) != null && int.parse(input) > 0) {
+        id = int.parse(input);
+        break;
+      }
+      print("ID không hợp lệ. Vui lòng nhập lại.");
     }
 
-    print("Nhập môn học: ");
-    String? subject = stdin.readLineSync();
-    if (subject == null || subject.isEmpty) {
-      print("Môn học không được để trống, vui lòng nhập lại.");
+    String name;
+    while (true) {
+      stdout.write("Nhập tên: ");
+      name = stdin.readLineSync() ?? '';
+      if (name.trim().isNotEmpty) break;
+      print("Tên không được để trống.");
     }
-    print("Nhập lương: ");
-    double? salary = double.tryParse(stdin.readLineSync()!);
-    if (salary == null || salary < 0) {
-      print("Lương không hợp lệ, vui lòng nhập lại.");
+
+    int age;
+    while (true) {
+      stdout.write("Nhập tuổi: ");
+      var input = stdin.readLineSync();
+      if (input != null && int.tryParse(input) != null && int.parse(input) > 0) {
+        age = int.parse(input);
+        break;
+      }
+      print("Tuổi không hợp lệ.");
+    }
+
+    bool gender;
+    while (true) {
+      stdout.write("Nhập giới tính (nam/nữ): ");
+      var input = stdin.readLineSync()?.trim().toLowerCase();
+      if (input == 'nam') {
+        gender = true;
+        break;
+      } else if (input == 'nữ' || input == 'nu') {
+        gender = false;
+        break;
+      }
+      print("Giới tính không hợp lệ.");
+    }
+
+    String subject;
+    while (true) {
+      stdout.write("Nhập môn giảng dạy: ");
+      subject = stdin.readLineSync() ?? '';
+      if (subject.trim().isNotEmpty) break;
+      print("Môn học không được để trống.");
+    }
+
+    double salary;
+    while (true) {
+      stdout.write("Nhập lương: ");
+      var input = stdin.readLineSync();
+      if (input != null && double.tryParse(input) != null) {
+        salary = double.parse(input);
+        if (salary >= 0) break;
+      }
+      print("Lương không hợp lệ.");
     }
 
     return Teacher(
@@ -62,8 +89,6 @@ class Teacher extends Person {
   }
 
   void infoTeacher() {
-    print(
-      "Mã giảng viên: $id || Tên: $name Tuổi: $age || Giới tính: ${gender ? "Nam" : "Nữ"} || Môn học: $subject || Lương: $salary",
-    );
+    print("Mã GV: $id | Tên: $name | Tuổi: $age | Giới tính: ${gender ? 'Nam' : 'Nữ'} | Môn: $subject | Lương: $salary");
   }
 }

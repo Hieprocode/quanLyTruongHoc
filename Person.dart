@@ -1,13 +1,13 @@
-// Person.dart
 class Person {
-  int id, age;
+  int id;
   String name;
-  bool gender;
+  int age;
+  bool gender; 
 
   Person({
     required this.id,
-    required this.age,
     required this.name,
+    required this.age,
     required this.gender,
   });
 }
